@@ -1,0 +1,14 @@
+#!/bin/bash
+GRADLE_VERSION="8.13"
+GRADLE_HOME="$HOME/.gradle/gradle-$GRADLE_VERSION"
+
+if [ ! -d "$GRADLE_HOME" ]; then
+    echo "Downloading Gradle $GRADLE_VERSION..."
+    mkdir -p "$HOME/.gradle"
+    curl -L "https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip" -o "$HOME/.gradle/gradle-$GRADLE_VERSION-bin.zip"
+    unzip -q "$HOME/.gradle/gradle-$GRADLE_VERSION-bin.zip" -d "$HOME/.gradle"
+    rm "$HOME/.gradle/gradle-$GRADLE_VERSION-bin.zip"
+fi
+
+export GRADLE_HOME
+$GRADLE_HOME/bin/gradle "$@"

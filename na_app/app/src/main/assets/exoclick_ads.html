@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExoClick Ad Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 70px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            padding: 0;
+        }
+
+        .top-bar {
+            background: #00a400;
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .top-bar-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content-section {
+            padding: 16px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-tab.active {
+            color: #00a400;
+            border-bottom-color: #00a400;
+        }
+
+        .card {
+            background: white;
+            margin: 12px 0;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .chip {
+            background: #e8f5e9;
+            color: #00a400;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .ad-section {
+            background: #f9f9f9;
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 12px 0;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 6px;
+        }
+
+        .btn-primary {
+            background: #00a400;
+            color: white;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #00a400;
+            border: 2px solid #00a400;
+        }
+
+        .btn-icon {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .action-row .btn {
+            flex: 1;
+            margin: 0;
+        }
+
+        .ad-placeholder {
+            color: #3860be;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-icon {
+            width: 40px;
+            height: 40px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 18px;
+        }
+
+        .list-content {
+            flex: 1;
+        }
+
+        .list-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .list-subtitle {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            border-top: 1px solid #e0e0e0;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-item {
+            flex: 1;
+            padding: 8px;
+            text-align: center;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .nav-item.active {
+            color: #00a400;
+        }
+
+        .nav-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            display: block;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e8f5e9;
+            color: #00a400;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #999;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <button class="icon-btn" onclick="showToast('Menu')">☰</button>
+            <div class="top-bar-title">Ad Zone Demo</div>
+            <button class="icon-btn" onclick="showToast('More options')">⋮</button>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active">📱 Home</button>
+            <button class="nav-tab">📊 Stats</button>
+            <button class="nav-tab">⚙️ Settings</button>
+        </div>
+
+        <div class="content-section" style="background: #f5f5f5;">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🎯 Featured Ad Zone</div>
+                    <span class="chip">LIVE</span>
+                </div>
+                
+                <div class="ad-section">
+                    <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+                    <ins class="eas6a97888e2" data-zoneid="5692740"></ins>
+                    <script>(AdProvider = window.AdProvider || []).push({"serve": {}});</script>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary btn-icon" onclick="refreshAd()">
+                        🔄 Refresh
+                    </button>
+                    <button class="btn btn-outline btn-icon" onclick="shareAd()">
+                        📤 Share
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📋 Quick Actions</div>
+                <div class="list-item">
+                    <div class="list-icon">📈</div>
+                    <div class="list-content">
+                        <div class="list-title">View Analytics</div>
+                        <div class="list-subtitle">Track your ad performance</div>
+                    </div>
+                    <button class="btn btn-outline" onclick="showToast('Analytics')">View</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">🔔</div>
+                    <div class="list-content">
+                        <div class="list-title">Notifications</div>
+                        <div class="list-subtitle">Enable push notifications</div>
+                    </div>
+                    <button class="btn btn-outline" onclick="showToast('Notifications enabled')">Enable</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-icon">💾</div>
+                    <div class="list-content">
+                        <div class="list-title">Save Settings</div>
+                        <div class="list-subtitle">Backup your preferences</div>
+                    </div>
+                    <button class="btn btn-outline" onclick="showToast('Settings saved')">Save</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">ℹ️ About</div>
+                <div class="status">
+                    ✓ Ad provider connected • Zone ID: 5692740
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item active">
+                <div class="nav-icon">🏠</div>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">🔍</div>
+                <span class="nav-label">Explore</span>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">❤️</div>
+                <span class="nav-label">Favorites</span>
+            </button>
+            <button class="nav-item">
+                <div class="nav-icon">👤</div>
+                <span class="nav-label">Profile</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Fake button functions
+        function showToast(message) {
+            if (window.Android) {
+                window.Android.logMessage('[UI] ' + message);
+            }
+            console.log('[UI] ' + message);
+        }
+
+        function refreshAd() {
+            showToast('Refreshing ad zone...');
+            if (window.AdProvider && typeof window.AdProvider.push === 'function') {
+                window.AdProvider.push({ "serve": {} });
+            }
+        }
+
+        function shareAd() {
+            showToast('Sharing ad zone...');
+        }
+
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach((tab, index) => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                showToast('Switched to tab: ' + this.textContent);
+            });
+        });
+
+        // Bottom navigation
+        document.querySelectorAll('.bottom-nav .nav-item').forEach((item, index) => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.bottom-nav .nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                showToast('Navigation: ' + this.querySelector('.nav-label').textContent);
+            });
+        });
+
+        // Comprehensive ad monitoring
+        console.log('[ExoClick] Page initialization starting...');
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[ExoClick] DOM Content Loaded');
+            
+            // Update status
+            document.getElementById('adStatus').textContent = 'Waiting for ad provider...';
+            
+            if (window.Android) {
+                window.Android.logMessage('[ExoClick] HTML DOM ready');
+            }
+        });
+
+        // Main page load event
+        window.addEventListener('load', function() {
+            console.log('[ExoClick] Window load event fired');
+            
+            setTimeout(function() {
+                console.log('[ExoClick] ===== AD STATUS CHECK =====');
+                console.log('[ExoClick] AdProvider exists:', typeof window.AdProvider !== 'undefined');
+                console.log('[ExoClick] AdProvider type:', typeof window.AdProvider);
+                console.log('[ExoClick] AdProvider value:', window.AdProvider);
+                
+                // Check for ad elements
+                const adZone = document.querySelector('.eas6a97888e2');
+                console.log('[ExoClick] Ad zone element found:', !!adZone);
+                
+                if (adZone) {
+                    // Update status
+                    document.getElementById('adStatus').textContent = 'Ad zone active - ads may be loading...';
+                }
+                
+                // Try to trigger ads if provider exists
+                if (window.AdProvider) {
+                    console.log('[ExoClick] Attempting to serve ads...');
+                    if (typeof window.AdProvider.push === 'function') {
+                        window.AdProvider.push({ "serve": {} });
+                        console.log('[ExoClick] AdProvider.push() called');
+                    }
+                }
+                
+                if (window.Android) {
+                    window.Android.logMessage('[ExoClick] Status check complete');
+                }
+                
+                console.log('[ExoClick] ===== END STATUS CHECK =====');
+            }, 3000);
+        });
+
+        // Monitor ad clicks
+        document.addEventListener('click', function(e) {
+            const adZone = e.target.closest('.eas6a97888e2') || e.target.closest('[data-zoneid]');
+            if (adZone) {
+                console.log('[ExoClick] Ad click detected');
+                if (window.Android) {
+                    window.Android.logMessage('[ExoClick] User clicked on ad');
+                }
+            }
+        }, true);
+
+        // Log errors
+        window.addEventListener('error', function(e) {
+            console.error('[ExoClick] Error:', e.message);
+            if (window.Android) {
+                window.Android.logMessage('[ExoClick] Error: ' + e.message);
+            }
+        });
+        
+        // Log unhandled promise rejections
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('[ExoClick] Promise rejection:', e.reason);
+        });
+        
+        console.log('[ExoClick] Page initialization complete');
+    </script>
+</body>
+</html>
